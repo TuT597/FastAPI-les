@@ -3,6 +3,7 @@ from Customers.Endpoints import router as customers_router
 from orders.endpoints import router as orders_router
 
 app = FastAPI()
+app.include_router(products_router)
 
 app.include_router(orders_router, prefix="/orders")
 app.include_router(customers_router, prefix="/customers")
