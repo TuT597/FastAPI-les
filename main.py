@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from Products.product import router as products_router
 
 app = FastAPI()
+app.include_router(products_router)
 
 
 @app.get("/")
