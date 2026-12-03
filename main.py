@@ -1,7 +1,9 @@
 from fastapi import FastAPI
+from Customers.Endpoints import router as customers_router
 
 app = FastAPI()
 
+app.include_router(customers_router, prefix="/customers")
 
 @app.get("/")
 async def root():
